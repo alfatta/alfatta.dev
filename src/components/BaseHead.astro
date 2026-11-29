@@ -8,6 +8,9 @@ interface Props {
   description: string;
   image?: ImageMetadata | string;
   imageAlt?: string;
+  noindex?: boolean;
+  pageType?: "WebPage" | "Blog" | "ProfilePage" | "CollectionPage";
+  breadcrumbs?: { name: string; path: string }[];
   article?: {
     title: string;
     published: Date;
@@ -22,6 +25,9 @@ const {
   description,
   image = "/og-image.png",
   imageAlt = title,
+  noindex = false,
+  pageType = "WebPage",
+  breadcrumbs,
   article,
 } = Astro.props;
 const imageURL = new URL(
@@ -41,6 +47,7 @@ const structuredData = {
       name: ABOUT.name,
       url: authorURL.href,
       jobTitle: ABOUT.jobTitle,
+      image: new URL("/og-image.png", siteURL).href,
       sameAs: socialLinks.map((contact) => contact.href),
     },
     {
@@ -52,10 +59,10 @@ const structuredData = {
       inLanguage: "en",
     },
     {
-      "@type": article ? "BlogPosting" : "WebPage",
+      "@type": article ? "BlogPosting" : pageType,
       "@id": `${canonicalURL}#${article ? "article" : "webpage"}`,
       url: canonicalURL.href,
-      name: title,
+      name: article ? article.title : title,
       description,
       image: imageURL.href,
       inLanguage: "en",
@@ -71,8 +78,25 @@ const structuredData = {
         },
         datePublished: article.published.toISOString(),
         dateModified: (article.modified ?? article.published).toISOString(),
+        publisher: { "@id": authorID },
       }),
     },
+    ...(breadcrumbs
+      ? [
+          {
+            "@type": "BreadcrumbList",
+            "@id": `${canonicalURL}#breadcrumb`,
+            itemListElement: [{ name: "Home", path: "/" }, ...breadcrumbs].map(
+              (crumb, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: crumb.name,
+                item: new URL(crumb.path, siteURL).href,
+              }),
+            ),
+          },
+        ]
+      : []),
   ],
 };
 ---
@@ -116,11 +140,14 @@ const structuredData = {
 </script>
 
 <!-- Canonical URL -->
-<link rel="canonical" href={canonicalURL} />
+{noindex ? (
+  <meta name="robots" content="noindex" />
+) : (
+  <link rel="canonical" href={canonicalURL} />
+)}
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
-<meta name="title" content={title} />
 <meta name="description" content={description} />
 <meta name="author" content={ABOUT.name} />
 <script
@@ -131,16 +158,13 @@ const structuredData = {
 <meta property="og:type" content={article ? "article" : "website"} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:site_name" content={SITE_TITLE} />
+<meta property="og:locale" content="en_US" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={imageURL} />
 <meta property="og:image:alt" content={imageAlt} />
-{image === "/og-image.png" && (
-  <>
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-  </>
-)}
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 {article && (
   <>
     <meta

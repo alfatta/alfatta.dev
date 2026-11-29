@@ -1,7 +1,7 @@
 ---
 title: "Redirect a Blog Path to DEV.to with Cloudflare"
 description: "Use a Cloudflare Single Redirect to send /blog and /blog/ to your DEV.to profile without redirecting your homepage or existing posts."
-heroImageUrl: https://images.unsplash.com/photo-1544197150-b99a580bb7a8?fit=crop&w=800&h=418&fm=avif
+heroImageUrl: https://images.unsplash.com/photo-1544197150-b99a580bb7a8?fit=crop&w=1200&h=630&fm=jpg&q=80
 imageThumbnail: https://images.unsplash.com/photo-1544197150-b99a580bb7a8?fit=crop&w=80&h=80&fm=avif
 pubDate: "2020-05-31T11:59:10+07:00"
 updatedDate: "2026-11-20"

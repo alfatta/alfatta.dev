@@ -1,7 +1,7 @@
 ---
 title: "Vue 3 ref vs. reactive: When to Use Each"
 description: "When to use ref or reactive in Vue 3: examples of replacing object state, updating proxy properties, and keeping destructured values reactive with toRefs."
-heroImageUrl: https://images.unsplash.com/photo-1640158615573-cd28feb1bf4e?fit=crop&w=800&h=418&fm=avif
+heroImageUrl: https://images.unsplash.com/photo-1640158615573-cd28feb1bf4e?fit=crop&w=1200&h=630&fm=jpg&q=80
 imageThumbnail: https://images.unsplash.com/photo-1640158615573-cd28feb1bf4e?fit=crop&w=80&h=80&fm=avif
 pubDate: "2024-07-02T08:22:26+07:00"
 updatedDate: "2026-11-20"

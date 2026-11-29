@@ -23,6 +23,10 @@ const { title, description, pubDate, updatedDate, heroImageUrl, prev, next } =
   image={heroImageUrl}
   imageAlt={title}
   article={{ title, published: pubDate, modified: updatedDate }}
+  breadcrumbs={[
+    { name: "Blog", path: "/blog/" },
+    { name: title, path: Astro.url.pathname },
+  ]}
 >
   <main id="main" class="site-width article-main">
     <a class="text-link back-link" href="/blog/" data-track-event="article_link_click" data-track-location="article-navigation" data-track-id="back-to-blog">

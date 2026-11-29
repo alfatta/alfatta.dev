@@ -1,8 +1,8 @@
 export const ABOUT = {
   name: "Alfatta Rezqa",
-  jobTitle: "Software Developer",
+  jobTitle: "Frontend & Software Developer",
   description:
-    "Highly motivated software developer with 8+ years of experience designing and implementing software solutions with dedication to building high-quality software.",
+    "Alfatta Rezqa is a frontend and software developer with 8+ years of experience building high-quality web software, currently working on Ajaib Terminal.",
 };
 
 export const techStacks = [

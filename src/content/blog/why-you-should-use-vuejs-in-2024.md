@@ -1,7 +1,7 @@
 ---
 title: "Why You Should Use Vue.js in 2024"
 description: "Explore why Vue.js is a top choice for 2024 web development. Discover simplicity, performance, rich ecosystem, and strong community support for all developers."
-heroImageUrl: https://images.unsplash.com/photo-1542831371-29b0f74f9713?fit=crop&w=800&h=418&fm=avif
+heroImageUrl: https://images.unsplash.com/photo-1542831371-29b0f74f9713?fit=crop&w=1200&h=630&fm=jpg&q=80
 imageThumbnail: https://images.unsplash.com/photo-1542831371-29b0f74f9713?fit=crop&w=80&h=80&fm=avif
 pubDate: "2024-07-09T08:39:03+07:00"
 updatedDate: "2025-03-17T13:00:00+07:00"

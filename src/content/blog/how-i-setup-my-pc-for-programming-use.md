@@ -1,7 +1,7 @@
 ---
 title: "How I setup my pc for programming use"
 description: "Discover how to set up your Manjaro Linux system for programming. Follow this guide to install essential software and configure your development environment."
-heroImageUrl: https://images.unsplash.com/photo-1587620962725-abab7fe55159?fit=crop&w=800&h=418&fm=avif
+heroImageUrl: https://images.unsplash.com/photo-1587620962725-abab7fe55159?fit=crop&w=1200&h=630&fm=jpg&q=80
 imageThumbnail: https://images.unsplash.com/photo-1587620962725-abab7fe55159?fit=crop&w=80&h=80&fm=avif
 pubDate: "2020-05-28T15:59:18+07:00"
 updatedDate: "2025-03-17T13:00:00+07:00"
