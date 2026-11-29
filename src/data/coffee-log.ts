@@ -36,4 +36,12 @@ export const coffeeCups: CoffeeCup[] = [
     venue: "Kopi Kenangan",
     photo: "2026-11-28-1153.png",
   },
+  {
+    date: "2026-11-28",
+    time: "20:00",
+    drink: "Sunrise Mont-Black",
+    place: "cafe",
+    venue: "Fore Coffee",
+    photo: "2026-11-28-2000.jpg",
+  },
 ];
