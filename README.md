@@ -33,7 +33,7 @@ Built with Astro and Tailwind CSS, with Markdown and MDX for writing.
 
 - `src/pages/` composes the pages; `src/layouts/` provides the shared site and article layouts.
 - `src/data/profile.ts` holds profile details, typed contact links, and portfolio projects. `src/data/experience.ts` holds career history and the selectors that preserve its curated order.
-- `src/data/coffee-log.ts` holds the coffee log: add one `{ date, time, drink, place, venue?, note?, photo? }` object per cup (`photo` is a file name in `src/assets/coffee/`, any ratio; thumbnails crop to a square and open a lightbox) to `coffeeCups` (dates in Asia/Jakarta). `src/data/coffee.ts` derives the stats, heatmap and monthly grouping at build time, so the site must be rebuilt to show new cups.
+- `src/data/coffee-log.ts` holds the coffee log: add one `{ date, time, drink, place, brand?, note?, photo? }` object per cup (`photo` is a file name in `src/assets/coffee/`, any ratio; thumbnails crop to a square and open a lightbox) to `coffeeCups` (dates in Asia/Jakarta). `src/data/coffee.ts` derives the stats, heatmap and monthly grouping at build time, so the site must be rebuilt to show new cups.
 - `src/components/` contains the reusable UI, including the shared window bar and theme toggle. Theme initialization stays in the document head so the saved preference is applied before the page appears.
 - `src/content/blog/` contains the writing; shared colors, typography, and layout styles live in `src/styles/global.css`.
 - `src/components/BaseHead.astro` loads the deferred Umami Cloud tracker and the asynchronous Ahrefs Analytics script on every page.

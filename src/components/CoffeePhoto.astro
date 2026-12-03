@@ -14,7 +14,7 @@ const { cup, size = 44 } = Astro.props;
 const source = photos[`../assets/coffee/${cup.photo}`]?.default;
 if (cup.photo && !source) throw new Error(`Coffee photo not found in src/assets/coffee: ${cup.photo}`);
 
-const alt = `${cup.drink} at ${cup.venue ?? cup.place}`;
+const alt = cup.brand ? `${cup.drink} from ${cup.brand}` : `${cup.drink} at ${cup.place}`;
 const thumb = source && (await getImage({ src: source, width: size * 2, height: size * 2, fit: "cover", format: "webp" }));
 const full = source && (await getImage({ src: source, width: 960, format: "webp" }));
 ---

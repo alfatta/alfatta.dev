@@ -50,7 +50,7 @@ const stats = [
               <CoffeePhoto cup={latest} size={72} />
               <p class="latest">
                 <strong>{latest.drink}</strong>
-                <span>{formatCupDay(latest.date, summary.today)} {latest.time} · {latest.place}{latest.venue && ` · ${latest.venue}`}</span>
+                <span>{formatCupDay(latest.date, summary.today)} {latest.time} · {latest.place}{latest.brand && ` · ${latest.brand}`}</span>
               </p>
             </div>
             <CoffeeStats items={stats} />
