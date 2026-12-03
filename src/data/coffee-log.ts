@@ -6,8 +6,8 @@ export interface CoffeeCup {
   drink: string;
   /** Curated, lowercase group used for stats: `home`, `office`, `cafe`... */
   place: string;
-  /** Specific spot within the place, e.g. `Starbucks`. Optional. */
-  venue?: string;
+  /** Who the coffee is from, e.g. `Starbucks`, wherever it was drunk. Optional. */
+  brand?: string;
   note?: string;
   /** File name in `src/assets/coffee/`, e.g. `2026-11-27-0740.jpg`. Any ratio; thumbnails crop to a square. */
   photo?: string;
@@ -18,14 +18,14 @@ export const COFFEE_START = "2026-11-27";
 
 // One object per cup, appended in any order; the page sorts them.
 // { date: "2026-11-27", time: "07:40", drink: "Iced americano", place: "home" },
-// { date: "2026-11-27", time: "14:30", drink: "V60 Ethiopia", place: "cafe", venue: "Starbucks" },
+// { date: "2026-11-27", time: "14:30", drink: "V60 Ethiopia", place: "cafe", brand: "Starbucks" },
 export const coffeeCups: CoffeeCup[] = [
   {
     date: "2026-11-27",
     time: "13:00",
     drink: "Hot Kopi Susu",
     place: "office",
-    venue: "Bleum Coffee",
+    brand: "Bleum Coffee",
     photo: "2026-11-27-1300.jpg",
   },
   {
@@ -33,7 +33,7 @@ export const coffeeCups: CoffeeCup[] = [
     time: "11:53",
     drink: "Kopi Kenangan Mantan",
     place: "home",
-    venue: "Kopi Kenangan",
+    brand: "Kopi Kenangan",
     photo: "2026-11-28-1153.png",
   },
   {
@@ -41,7 +41,7 @@ export const coffeeCups: CoffeeCup[] = [
     time: "20:00",
     drink: "Sunrise Mont-Black",
     place: "cafe",
-    venue: "Fore Coffee",
+    brand: "Fore Coffee",
     photo: "2026-11-28-2000.jpg",
   },
   {
@@ -49,7 +49,7 @@ export const coffeeCups: CoffeeCup[] = [
     time: "14:15",
     drink: "Iced Kopi dari Tani",
     place: "cafe",
-    venue: "Fore Coffee",
+    brand: "Fore Coffee",
     photo: "2026-11-29-1415.jpg",
   },
   {
@@ -57,7 +57,7 @@ export const coffeeCups: CoffeeCup[] = [
     time: "09:45",
     drink: "Iced Americano",
     place: "cafe",
-    venue: "Kopi Kenangan",
+    brand: "Kopi Kenangan",
     photo: "2026-11-30-0945.jpg",
   },
 ];
