@@ -43,7 +43,7 @@ Built with Astro and Tailwind CSS, with Markdown and MDX for writing.
 
 The shared document head includes the Ahrefs Analytics bootstrap, which appends `https://analytics.ahrefs.com/analytics.js` asynchronously using the configured public site key. It runs alongside Umami without changing Umami's event tracking.
 
-Umami keeps its automatic pageviews. `src/scripts/analytics.ts` additionally sends `page_load` once after each document's `load` event, including individual blog articles.
+Umami keeps its automatic pageviews and only counts traffic on `alfatta.dev` (`data-domains`), so local and preview builds stay out of the stats. `src/scripts/analytics.ts` sends only interaction events; it does not send a per-page event, because any extra event on load marks every visit as non-bounced.
 
 | Event | Interaction |
 | --- | --- |
