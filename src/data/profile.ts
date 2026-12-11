@@ -1,5 +1,6 @@
 export const ABOUT = {
   name: "Alfatta Rezqa",
+  fullName: "Alfatta Rezqa Winnersyah",
   jobTitle: "Frontend & Software Developer",
   description:
     "Alfatta Rezqa is a frontend and software developer with 8+ years of experience building high-quality web software, currently working on Ajaib Terminal.",
