@@ -70,9 +70,3 @@ function handleClick(event: MouseEvent) {
 
 document.addEventListener("click", handleClick);
 document.addEventListener("auxclick", handleClick);
-
-if (document.readyState === "complete") {
-  track("page_load", pageData());
-} else {
-  window.addEventListener("load", () => track("page_load", pageData()), { once: true });
-}
