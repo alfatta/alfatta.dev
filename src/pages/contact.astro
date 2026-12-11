@@ -35,10 +35,12 @@ import { ABOUT, emailContact, socialLinks } from "../data/profile";
             Good things start with a hello. Drop me an email and let's take it
             from there.
           </p>
+          <!--email_off-->
           <a class="email-address" href={emailContact.href} data-track-event="email_click" data-track-id="email-address">{emailContact.handle}</a>
           <a class="button primary" href={emailContact.href} data-track-event="email_click" data-track-id="write-email">
             Write an email <span aria-hidden="true">↗</span>
           </a>
+          <!--/email_off-->
           <p class="email-note">Opens your email app. No forms, just a conversation.</p>
         </div>
       </section>

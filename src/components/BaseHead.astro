@@ -67,6 +67,7 @@ const structuredData = {
       image: imageURL.href,
       inLanguage: "en",
       isPartOf: { "@id": websiteID },
+      ...(pageType === "ProfilePage" && { mainEntity: { "@id": authorID } }),
       ...(article && {
         headline: article.title,
         mainEntityOfPage: canonicalURL.href,
