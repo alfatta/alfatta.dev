@@ -270,7 +270,7 @@ Square, always. Zero radius on windows, buttons, chips and window controls. Stru
 - A surface with no data yet gets one window that names when data starts and what will appear, with a 46-64px pixel icon beside the copy. Zero-value statistics, blank charts, and repeated "nothing logged yet" lines are removed until there is data to show; the sections return automatically when the first record lands.
 
 ### Navigation
-- Pixel monitor icon plus `alfatta.rezqa` wordmark (16px bold, tight tracking) with a 9px tracked "SOFTWARE DEVELOPER" sublabel. Nav links are 12px; hover, focus and the current page show a 2px accent underline that scales in from the left over 0.2s. The theme toggle sits last. On mobile the header wraps and links drop to 10px.
+- Pixel monitor icon plus `alfatta.rezqa` wordmark (16px bold, tight tracking) with a 9px tracked "SOFTWARE DEVELOPER" sublabel. Nav links are 12px; hover, focus and the current page show a 2px accent underline that scales in from the left over 0.2s. The theme toggle sits last. The header is sticky at the top of every page. At 760px and below the links move into a hamburger menu (a 40px square button beside the theme toggle) that drops a full-width panel of 14px link rows separated by hairlines, the current page tinted Pale Window Blue with a 3px accent bar and Contact as a full-width primary button; Escape, an outside tap or choosing a link closes it. Without JavaScript the links stay visible and wrap under the brand.
 
 ## Do's and Don'ts
 
