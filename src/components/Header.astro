@@ -15,30 +15,47 @@ const pathname = Astro.url.pathname;
         alfatta.rezqa<small>SOFTWARE DEVELOPER</small>
       </span>
     </a>
-    <div class="nav-links">
-      {[
-        ["/", "Home"],
-        ["/blog/", "Blog"],
-        ["/about/", "About"],
-        ["/uses/", "Uses"],
-        ["/coffee/", "Coffee"],
-        ["/contact/", "Contact"],
-      ].map(([href, label]) => (
-        <a
-          class:list={["nav-link", { "nav-contact": label === "Contact" }]}
-          href={href}
-          data-track-event="navigation_click"
-          data-track-id={`nav-${label.toLowerCase()}`}
-          aria-current={
-            (href === "/" ? pathname === "/" : pathname.startsWith(href))
-              ? "page"
-              : undefined
-          }
-        >
-          {label}
-        </a>
-      ))}
+    <div class="nav-end">
+      <div class="nav-links" id="nav-menu">
+        {[
+          ["/", "Home"],
+          ["/blog/", "Blog"],
+          ["/about/", "About"],
+          ["/uses/", "Uses"],
+          ["/coffee/", "Coffee"],
+          ["/contact/", "Contact"],
+        ].map(([href, label]) => (
+          <a
+            class:list={["nav-link", { "nav-contact": label === "Contact" }]}
+            href={href}
+            data-track-event="navigation_click"
+            data-track-id={`nav-${label.toLowerCase()}`}
+            aria-current={
+              (href === "/" ? pathname === "/" : pathname.startsWith(href))
+                ? "page"
+                : undefined
+            }
+          >
+            {label}
+          </a>
+        ))}
+      </div>
       <ThemeToggle />
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-controls="nav-menu"
+        aria-expanded="false"
+        aria-label="Open menu"
+        data-track-event="navigation_click"
+        data-track-id="menu-toggle"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path class="menu-icon-open" d="M3 6H21M3 12H21M3 18H21" />
+          <path class="menu-icon-close" d="M5 5L19 19M19 5L5 19" />
+        </svg>
+      </button>
     </div>
   </nav>
 </header>
@@ -47,7 +64,8 @@ const pathname = Astro.url.pathname;
   .site-header {
     border-bottom: 1px solid var(--line);
     background: var(--paper);
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 10;
   }
   .nav {
@@ -77,10 +95,14 @@ const pathname = Astro.url.pathname;
     width: 34px;
     height: 34px;
   }
+  .nav-end,
   .nav-links {
     display: flex;
     align-items: center;
     gap: 24px;
+  }
+  .menu-toggle {
+    display: none;
   }
   .nav-link {
     text-decoration: none;
@@ -137,29 +159,108 @@ const pathname = Astro.url.pathname;
     top: 10px;
   }
   @media (max-width: 600px) {
-    .nav {
-      min-height: 80px;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-block: 10px;
-    }
     .brand {
       font-size: 13px;
       gap: 8px;
-    }
-    .brand small {
-      font-size: 10px;
     }
     .brand-icon {
       width: 28px;
       height: 28px;
     }
-    .nav-links {
+  }
+  /* Without JS the links simply wrap under the brand; with JS they move into the menu. */
+  @media (max-width: 760px) {
+    :global(html:not(.js)) .nav {
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-block: 10px;
+    }
+    :global(html:not(.js)) .nav-end,
+    :global(html:not(.js)) .nav-links {
       flex-wrap: wrap;
       gap: 4px 10px;
     }
-    .nav-link {
-      font-size: 11px;
+    :global(html.js) .nav {
+      min-height: 64px;
+      gap: 12px;
+    }
+    :global(html.js) .nav-end {
+      gap: 10px;
+    }
+    :global(html.js) .menu-toggle {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 1px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 2px 2px 0 var(--shadow);
+    }
+    .menu-toggle svg {
+      width: 20px;
+      height: 20px;
+    }
+    .menu-icon-close,
+    .menu-toggle[aria-expanded="true"] .menu-icon-open {
+      display: none;
+    }
+    .menu-toggle[aria-expanded="true"] .menu-icon-close {
+      display: inline;
+    }
+    .menu-toggle[aria-expanded="true"] {
+      background: var(--blue);
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--shadow);
+    }
+    :global(html.js) .nav-links {
+      position: absolute;
+      inset: 100% 0 auto;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 0 20px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: 0 4px 0 var(--shadow);
+      max-height: calc(100dvh - 64px);
+      overflow-y: auto;
+    }
+    :global(html.js) .nav-links.is-open {
+      display: flex;
+    }
+    :global(html.js) .nav-link {
+      padding: 14px 4px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    :global(html.js) .nav-link::after {
+      inset: 0 auto 0 -1px;
+      width: 3px;
+      height: auto;
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    :global(html.js) .nav-link[aria-current="page"]::after,
+    :global(html.js) .nav-link:is(:hover, :focus-visible)::after {
+      transform: scaleY(1);
+    }
+    :global(html.js) .nav-link:not(.nav-contact)[aria-current="page"] {
+      padding-left: 14px;
+      background: var(--blue);
+    }
+    :global(html.js) .nav-link.nav-contact {
+      margin-top: 18px;
+      padding: 12px 14px;
+      text-align: center;
+      border-bottom: 1px solid var(--ink);
+    }
+  }
+  @media (max-width: 600px) {
+    :global(html.js) .nav-links {
+      padding-inline: 16px;
     }
   }
   @media (max-width: 370px) {
@@ -171,3 +272,30 @@ const pathname = Astro.url.pathname;
     }
   }
 </style>
+
+<script>
+  const button = document.getElementById("menu-toggle");
+  const menu = document.getElementById("nav-menu");
+  const mobile = window.matchMedia("(max-width: 760px)");
+
+  const setOpen = (open: boolean) => {
+    if (!button || !menu) return;
+    menu.classList.toggle("is-open", open);
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  const isOpen = () => button?.getAttribute("aria-expanded") === "true";
+
+  button?.addEventListener("click", () => setOpen(!isOpen()));
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !isOpen()) return;
+    setOpen(false);
+    button?.focus();
+  });
+  document.addEventListener("click", (event) => {
+    if (!isOpen() || !(event.target instanceof Node)) return;
+    if (button?.contains(event.target)) return;
+    if (!menu?.contains(event.target) || (event.target as Element).closest?.("a")) setOpen(false);
+  });
+  mobile.addEventListener("change", () => setOpen(false));
+</script>
