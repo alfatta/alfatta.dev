@@ -342,14 +342,48 @@ const stats = [
     .overview-grid {
       grid-template-columns: minmax(0, 1fr);
     }
-    .cups li {
-      grid-template-columns: 52px 46px minmax(0, 1fr);
-      gap: 4px 10px;
+    .cups {
+      padding: 0 14px;
     }
-    .cups li .chip,
-    .cups li .cup-thumb {
-      grid-column: 3;
+    .cups li {
+      grid-template-columns: 42px minmax(0, 1fr) auto;
+      grid-template-areas:
+        "date  date  date"
+        "time  drink thumb"
+        ".     place thumb";
+      align-items: start;
+      gap: 6px 12px;
+      padding: 12px 0;
+    }
+    .cup-date {
+      grid-area: date;
+      font-size: 11px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+    .cup-date:empty {
+      display: none;
+    }
+    .cup-time {
+      grid-area: time;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .cup-drink {
+      grid-area: drink;
+      line-height: 1.5;
+    }
+    .cup-drink small {
+      display: block;
+      margin-left: 0;
+      line-height: 1.4;
+    }
+    .cups li .chip {
+      grid-area: place;
       justify-self: start;
+    }
+    .cup-thumb {
+      grid-area: thumb;
     }
     .cup-thumb:empty {
       display: none;
